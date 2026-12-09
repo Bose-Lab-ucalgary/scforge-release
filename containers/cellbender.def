@@ -1,0 +1,15 @@
+Bootstrap: docker
+From: us.gcr.io/broad-dsde-methods/cellbender@sha256:3963bdd8f7bee97b790743ad5642faf04c6edab84fe19f3acaebb5c28af75467
+
+# CellBender 0.3.0, the ambient-RNA remover used by step 02 of workflows/downstream.nf
+# (`--downstream_ambient_method cellbender`). The image is the unmodified upstream release from the
+# Broad Institute; nothing is added. The recipe pins the tag `cellbender:0.3.0` by digest.
+#
+# Build:
+#   apptainer build containers/cellbender_0.3.0.sif containers/cellbender.def
+#
+# The step runs `apptainer exec --cleanenv [--nv] <image> cellbender remove-background ...`; `--nv`
+# (a GPU) is passed when `--downstream_cellbender_cuda true` (the default).
+
+%test
+    cellbender --version

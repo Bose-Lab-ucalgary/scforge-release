@@ -1,0 +1,21 @@
+Bootstrap: docker
+From: pkharchenkolab/numbat-rbase:v1.4.2
+
+# Numbat 1.4.2 (haplotype-aware CNV calling) with everything validation/numbat_12.py runs inside the
+# image: the numbat R package and its pileup_and_phase.R, cellsnp-lite, Eagle2 (/Eagle_v2.4.1), samtools,
+# the 1000 Genomes SNP VCF (/data/genome1K.phase3.SNP_AF5e2.chr1toX.hg38.vcf) and the phasing panel
+# (/data/1000G_hg38). The image is the unmodified upstream release; nothing is added. The recipe is
+# pinned to v1.4.2 (pkharchenkolab/numbat-rbase:v1.4.2@sha256:27d1ab4fba1a81ebe2d0a7191828c95f0a6ea8e9ee819a4534dc7000c31bb4e8).
+#
+# Build (the image is about 21 GB; building unpacks the layers first, so keep plenty of free space):
+#   apptainer build containers/numbat.sif containers/numbat.def
+#
+# Only validation/run_validation.sh --sbatch numbat uses it; workflows/downstream.nf does not.
+
+%test
+    test -f /numbat/inst/bin/pileup_and_phase.R
+    test -f /Eagle_v2.4.1/tables/genetic_map_hg38_withX.txt.gz
+    test -f /data/genome1K.phase3.SNP_AF5e2.chr1toX.hg38.vcf
+    test -d /data/1000G_hg38
+    command -v cellsnp-lite
+    command -v samtools

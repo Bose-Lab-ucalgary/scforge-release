@@ -1,0 +1,50 @@
+# Data and binary artefacts must never be tracked
+*.h5ad
+*.rds
+*.pkl
+*.sif
+*.parquet
+*.h5
+*.bam
+*.bai
+*.png
+*.pdf
+*.svg
+!figures/assets/*.svg
+*.fastq
+*.fastq.gz
+*.fq.gz
+*.sra
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+*.eps
+*.mtx
+*.mtx.gz
+*.npz
+*.loom
+*.rda
+*.RData
+*.xlsx
+*.fa
+*.fasta
+*.fa.gz
+!tests/**/fixtures/*.fa
+!tests/**/fixtures/*.fasta
+
+# Nextflow
+work/
+.nextflow*
+/data/
+/results/
+/out/
+/cache/
+
+# Environments
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Site-specific Nextflow overrides (-c site.config)
+/site.config

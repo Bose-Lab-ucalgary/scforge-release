@@ -1,0 +1,31 @@
+Bootstrap: docker
+From: satijalab/seurat:5.0.0
+
+# Seurat v5 image: stock satijalab/seurat:5.0.0 (Seurat 5.0.0, SeuratObject 5.0.0, Matrix, hdf5r, jsonlite)
+# plus BPCells 0.3.1.
+#
+# BPCells adds on-disk, 64-bit-indexed sparse matrices. The atlas has 3.59 billion non-zero entries, above
+# the int32 pointer limit of R's dgCMatrix, so bin/build_seurat_rds.R assembles a BPCells-backed Seurat v5
+# object (step 10 of workflows/downstream.nf, and step 5 of release/run_release.sh).
+#
+# BPCells is pinned to a commit (RemoteSha adc4a3c3), so a rebuild gets the same code, not the head of
+# the default branch. Its R dependencies come from the Posit Package Manager snapshot of 2026-07-01:
+# this gives all 283 R packages at fixed versions, and keeps a later CRAN release that needs a newer R
+# (the base image has R 4.2.0) from breaking the build.
+#
+# Build:
+#   apptainer build --fakeroot containers/seurat.sif containers/seurat.def
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    R --no-save <<'RS'
+options(repos = c(CRAN = "https://packagemanager.posit.co/cran/2026-07-01"), Ncpus = 4)
+if (!requireNamespace("remotes", quietly = TRUE)) install.packages("remotes")
+remotes::install_github("bnprks/BPCells/r@adc4a3c30f60a03522f58947d733d7d77a6eb2cf", upgrade = "never", build_vignettes = FALSE)
+stopifnot(requireNamespace("BPCells", quietly = TRUE))
+stopifnot(exists("open_matrix_anndata_hdf5", where = asNamespace("BPCells")))
+cat("BPCells", as.character(packageVersion("BPCells")), "OK\n")
+RS
+
+%test
+    Rscript -e 'library(Seurat); library(BPCells); cat("Seurat", as.character(packageVersion("Seurat")), "+ BPCells", as.character(packageVersion("BPCells")), "load OK\n")'

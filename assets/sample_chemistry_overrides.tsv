@@ -1,0 +1,78 @@
+# Per-sample Cell Ranger chemistry for workflows/upstream.nf.
+#
+# A row forces the chemistry for one library (used when --chemistry=auto cannot tell, for example, 5-prime from 3-prime v2).
+# Every library listed here is also treated as confirmed 10x single-cell data: for Cell Ranger-named (pass-through) inputs the
+# bulk/entropy gate of the prepare step is bypassed. The value `auto` therefore means "let Cell Ranger detect the chemistry, but
+# do not veto the library".
+#
+# `skip` removes the library from `cellranger count` (CITE-seq feature libraries and V(D)J libraries need
+# `cellranger multi` / `cellranger vdj`).
+#
+# Allowed values (Cell Ranger 9.0.1):
+#   auto, SC3Pv2, SC3Pv3, SC3Pv4, SC5P-R2, SC5P-R2-v3, SC5PHT, SC3Pv1, SFRP,
+#   skip (workflow-specific, not passed to Cell Ranger)
+#
+# Format: sample_id<TAB>chemistry (tab-separated, header below)
+sample_id	chemistry
+SRX13128904	SC5P-R2
+SRX13128905	SC5P-R2
+SRX13128906	SC5P-R2
+SRX13128898	SC5P-R2
+SRX13128899	SC5P-R2
+SRX13128900	SC5P-R2
+SRX13128901	SC5P-R2
+SRX13128902	SC5P-R2
+SRX13128912	SC5P-R2
+SRX13128913	SC5P-R2
+SRX13128914	SC5P-R2
+SRX13128915	SC5P-R2
+SRX13128916	SC5P-R2
+SRX13128917	SC5P-R2
+SRX13128918	SC5P-R2
+SRX13128919	SC5P-R2
+SRX13128920	SC5P-R2
+SRX13128921	SC5P-R2
+SRX11485429	skip
+SRX19910565	skip
+HRX659735	SC5P-R2
+HRX659737	SC5P-R2
+HRX659739	SC5P-R2
+HRX659741	SC5P-R2
+HRX659743	SC5P-R2
+HRX659745	SC5P-R2
+HRX659747	SC5P-R2
+HRX659749	SC5P-R2
+HRX659751	SC5P-R2
+HRX659753	SC5P-R2
+HRX659755	SC5P-R2
+HRX659757	SC5P-R2
+HRX659759	SC5P-R2
+HRX659736	skip
+HRX659738	skip
+HRX659740	skip
+HRX659742	skip
+HRX659744	skip
+HRX659746	skip
+HRX659748	skip
+HRX659750	skip
+HRX659752	skip
+HRX659754	skip
+HRX659756	skip
+HRX659758	skip
+HRX659760	skip
+SRX11787951	auto
+SRX27866428	auto
+SRX27866454	auto
+SRX27866435	auto
+SRX27866443	auto
+SRX27866453	auto
+SRX27866441	auto
+SRX27866451	auto
+SRX27866423	auto
+SRX27866425	auto
+SRX27866431	auto
+SRX27866424	auto
+SRX13128908	SC5P-R2
+SRX13128909	SC5P-R2
+SRX13128910	SC5P-R2
+SRX13128911	SC5P-R2

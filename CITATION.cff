@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "scforge-release: regenerate the HNSCope single-cell atlas"
+type: software
+license: MIT
+authors:
+  - family-names: Rahit
+    given-names: "K.M. Tahsin Hassan"
+    affiliation: "University of Calgary"
+  - family-names: An
+    given-names: Jinsu
+    affiliation: "University of Calgary"
+  - family-names: Mansi
+    given-names: Maria
+    affiliation: "University of Calgary"
+  - family-names: Hyun
+    given-names: Jooyoung
+    affiliation: "University of Calgary"
+  - family-names: Li
+    given-names: "Constance H."
+    affiliation: "University of Calgary"
+  - family-names: Bose
+    given-names: Pinaki
+    affiliation: "University of Calgary"
+preferred-citation:
+  type: article
+  title: "HNSCope: An integrated single-cell RNA-sequencing resource of head and neck squamous cell carcinoma with HPV quantification"
+  authors:
+    - family-names: Rahit
+      given-names: "K.M. Tahsin Hassan"
+    - family-names: An
+      given-names: Jinsu
+    - family-names: Mansi
+      given-names: Maria
+    - family-names: Hyun
+      given-names: Jooyoung
+    - family-names: Li
+      given-names: "Constance H."
+    - family-names: Bose
+      given-names: Pinaki
+  year: 2026
+  notes: "Data Descriptor; journal, volume and DOI to be added on publication."
